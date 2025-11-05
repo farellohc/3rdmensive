@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julliet Library - Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="public/musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="stars" id="stars"></div>
+
+    <header class="header">
+        <h1 class="main-title">JULLIET LIBRARY</h1>
+        <p class="main-subtitle">Your Fantasy Book Collection</p>
+        <button class="add-book-btn" id="addBookBtn">+ Add New Book</button>
+    </header>
+
+    <main class="main-content">
+        <!-- New Update Books Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="title-icon">✨</span>
+                New Update Books
+                <span class="title-icon">✨</span>
+            </h2>
+            <div class="books-grid" id="newBooksGrid">
+                <!-- Books will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Favorite Books Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="title-icon">⭐</span>
+                Favorite Books
+                <span class="title-icon">⭐</span>
+            </h2>
+            <div class="books-grid" id="favoriteBooksGrid">
+                <!-- Books will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Book Detail Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalBookImage" src="" alt="Book Cover">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle" class="modal-book-title"></h2>
+                    <div class="detail-item">
+                        <strong>Pengarang:</strong>
+                        <span id="modalAuthor"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Penerbit:</strong>
+                        <span id="modalPublisher"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Tahun Terbit:</strong>
+                        <span id="modalYear"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Edisi:</strong>
+                        <span id="modalEdition"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Deskripsi Fisik:</strong>
+                        <span id="modalPhysical"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>ISBN:</strong>
+                        <span id="modalISBN"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Subjek:</strong>
+                        <span id="modalSubject"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>DDC:</strong>
+                        <span id="modalDDC"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Kata Kunci:</strong>
+                        <span id="modalKeywords"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Nomor Induk Buku:</strong>
+                        <span id="modalBookNumber"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Bahasa:</strong>
+                        <span id="modalLanguage"></span>
+                    </div>
+                    <div class="detail-item abstract">
+                        <strong>Abstrak:</strong>
+                        <p id="modalAbstract"></p>
+                    </div>
+                    <button class="delete-btn" id="deleteBookBtn">Delete Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal" id="addBookModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddModal">&times;</span>
+            <h2 class="form-title">Add New Book</h2>
+            <form id="addBookForm" class="book-form">
+                <div class="form-group">
+                    <label for="bookTitle">Judul Buku *</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Pengarang *</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookPublisher">Penerbit *</label>
+                    <input type="text" id="bookPublisher" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookYear">Tahun Terbit *</label>
+                    <input type="number" id="bookYear" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookEdition">Edisi</label>
+                    <input type="text" id="bookEdition">
+                </div>
+                <div class="form-group">
+                    <label for="bookPhysical">Deskripsi Fisik</label>
+                    <input type="text" id="bookPhysical" placeholder="e.g., 250 halaman, 21 cm">
+                </div>
+                <div class="form-group">
+                    <label for="bookISBN">ISBN</label>
+                    <input type="text" id="bookISBN">
+                </div>
+                <div class="form-group">
+                    <label for="bookSubject">Subjek</label>
+                    <input type="text" id="bookSubject">
+                </div>
+                <div class="form-group">
+                    <label for="bookDDC">DDC</label>
+                    <input type="text" id="bookDDC">
+                </div>
+                <div class="form-group">
+                    <label for="bookKeywords">Kata Kunci</label>
+                    <input type="text" id="bookKeywords" placeholder="Pisahkan dengan koma">
+                </div>
+                <div class="form-group">
+                    <label for="bookNumber">Nomor Induk Buku</label>
+                    <input type="text" id="bookNumber">
+                </div>
+                <div class="form-group">
+                    <label for="bookLanguage">Bahasa *</label>
+                    <input type="text" id="bookLanguage" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAbstract">Abstrak</label>
+                    <textarea id="bookAbstract" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="bookImage">URL Gambar Cover</label>
+                    <input type="url" id="bookImage" placeholder="https://example.com/cover.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Add Book</button>
+                    <button type="button" class="cancel-btn" id="cancelAddBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
